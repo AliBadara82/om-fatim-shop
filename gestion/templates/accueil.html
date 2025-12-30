@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}Accueil{% endblock %}
+{% block content %}
+<div class="text-center my-5">
+    <h1 class="display-4 fw-bold">Bienvenue chez OM-Fatim SHOP</h1>
+    <p class="lead">+226 56989750 | La référence mode à Ouagadougou</p>
+    <p class="fs-5 text-muted">Vêtements, accessoires et style pour tous</p>
+    <a href="{% url 'tableau_bord' %}" class="btn btn-success btn-lg mt-3">
+        Accéder à la gestion <i class="fas fa-arrow-right ms-2"></i>
+    </a>
+</div>
+
+<hr class="my-5">
+
+<h2 class="text-center mb-5">Nos produits phares</h2>
+<div class="row row-cols-1 row-cols-md-3 g-4">
+    {% for produit in produits_phares %}
+    <div class="col">
+        <div class="card h-100 shadow-sm hover-shadow">
+            <div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height: 250px;">
+                <i class="fas fa-tshirt fa-5x text-muted"></i>  <!-- Icône par défaut -->
+            </div>
+            <div class="card-body text-center">
+                <h5 class="card-title">{{ produit.nom }}</h5>
+                <p class="text-muted">{{ produit.categorie }}</p>
+                <p class="fs-4 fw-bold text-success">{{ produit.prix_vente }} FCFA</p>
+                <small class="text-success">Stock : {{ produit.stock }} unités</small>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12 text-center">
+        <p class="text-muted">Aucun produit phare pour le moment. Ajoutez-en dans l'admin !</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

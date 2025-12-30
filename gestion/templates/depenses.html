@@ -1,0 +1,113 @@
+{% extends 'base.html' %}
+{% block title %}Dépenses{% endblock %}
+{% block content %}
+<h1>Gestion des Dépenses</h1><div class="card mb-4">
+    <div class="card mb-4">
+    <div class="card-header bg-secondary text-white">Filtrer par période</div>
+    <div class="card-body">
+        <form method="get" class="row g-3 align-items-end">
+            <div class="col-auto">
+                <input type="number" name="annee" class="form-control" placeholder="Année (ex: 2025)" value="{{ request.GET.annee }}">
+            </div>
+            <div class="col-auto">
+                <input type="number" name="mois" class="form-control" placeholder="Mois (1-12)" min="1" max="12" value="{{ request.GET.mois }}">
+            </div>
+            <div class="col-auto">
+                <button type="submit" class="btn btn-primary">Filtrer</button>
+                <a href="{% url 'ventes' %}" class="btn btn-secondary">Réinitialiser</a>
+            </div>
+        </form>
+    </div>
+</div>
+    <div class="card-header">Filtres par période</div>
+    <div class="card-body">
+        <form method="get" class="row g-3">
+            <div class="col-auto">
+                <label class="visually-hidden">Année</label>
+                <input type="number" name="annee" class="form-control" placeholder="Année (ex: 2025)" value="{{ request.GET.annee }}">
+            </div>
+            <div class="col-auto">
+                <label class="visually-hidden">Mois</label>
+                <input type="number" name="mois" class="form-control" placeholder="Mois (1-12)" min="1" max="12" value="{{ request.GET.mois }}">
+            </div>
+            <div class="col-auto">
+                <button type="submit" class="btn btn-primary">Filtrer</button>
+                <a href="{% url request.resolver_match.url_name %}" class="btn btn-secondary">Réinitialiser</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card mb-4">
+            <div class="card-header">Nouvelle dépense</div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    {{ form_depense.as_p }}
+                    <button type="submit" name="depense" class="btn btn-danger">Enregistrer</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card mb-4">
+            <div class="card-header">Nouveau fournisseur</div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    {{ form_fournisseur.as_p }}
+                    <button type="submit" name="fournisseur" class="btn btn-info">Ajouter</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h2>Historique des dépenses</h2>
+<table class="table table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>Date</th>
+            <th>Catégorie</th>
+            <th>Coût</th>
+            <th>Commentaire</th>
+            <th>Fournisseur</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for d in depenses %}
+        <tr>
+            <td>{{ d.date|date:"d/m/Y" }}</td>
+            <td>{{ d.categorie }}</td>
+            <td>{{ d.cout }} FCFA</td>
+            <td>{{ d.commentaire|default:"-" }}</td>
+            <td>{{ d.fournisseur.nom|default:"-" }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5" class="text-center">Aucune dépense</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<h2 class="mt-5">Fournisseurs</h2>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Nom</th>
+            <th>Contact</th>
+            <th>Adresse</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for f in fournisseurs %}
+        <tr>
+            <td>{{ f.nom }}</td>
+            <td>{{ f.contact|default:"-" }}</td>
+            <td>{{ f.adresse|default:"-" }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

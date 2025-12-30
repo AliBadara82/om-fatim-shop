@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Ma Boutique{% endblock %} - Gestion Commerciale</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        /* Fond coloré doux pour toute l'app */
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+
+        /* Couleurs personnalisées : tu peux changer ici */
+        :root {
+            --primary-color: #28a745;   /* Vert principal (tu peux mettre #007bff pour bleu, #fd7e14 pour orange, etc.) */
+            --secondary-color: #17a2b8;
+            --dark-color: #343a40;
+        }
+
+        .navbar {
+            background-color: var(--primary-color) !important;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        .card-header {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 40px 0;
+            margin-top: 80px;
+        }
+
+        .logo-img {
+            height: 50px;
+            margin-right: 15px;
+            border-radius: 8px;
+        }
+
+        /* Boutons flottants réseaux sociaux (en bas à droite) */
+        .floating-buttons {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .floating-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 28px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+        }
+
+        .floating-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .whatsapp { background-color: #25D366; }
+        .facebook { background-color: #1877F2; }
+        .tiktok { background-color: #000000; }
+    </style>
+</head>
+<body>
+
+    <!-- Menu du haut -->
+    <nav class="navbar navbar-expand-lg shadow-sm">
+        <div class="container-fluid">
+            <a class="navbar-brand d-flex align-items-center fw-bold text-white" href="{% url 'accueil' %}">
+                <!-- CHANGE TON LOGO ICI -->
+                <a href='https://postimages.org/' target='_blank'><img src='https://i.postimg.cc/5jFBs79W/IMG-20251011-WA0011.jpg' border='0' alt='IMG-20251011-WA0011'></a>
+                +22656989750
+                OM-Fatim SHOP  <!-- CHANGE LE NOM DE TA BOUTIQUE -->
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link text-white" href="{% url 'tableau_bord' %}">Tableau de bord</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="{% url 'inventaire' %}">Inventaire</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="{% url 'ventes' %}">Ventes</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="{% url 'personnel' %}">Personnel</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="{% url 'depenses' %}">Dépenses</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="{% url 'comptabilite' %}">Comptabilité</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="{% url 'apropos' %}">À propos</a></li>
+                </ul>
+                <span class="navbar-text">
+                    <a class="text-white me-3" href="/admin/">Admin</a>
+                    <form method="post" action="{% url 'logout' %}" style="display: inline;">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-outline-light btn-sm">Déconnexion</button>
+                    </form>
+                </span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenu principal -->
+    <div class="container mt-4 mb-5">
+        {% block content %}{% endblock %}
+    </div>
+
+    <!-- Boutons flottants WhatsApp, Facebook, TikTok -->
+    <div class="floating-buttons">
+        <!-- CHANGE LES LIENS PAR LES TIENS -->
+        <a href="https://wa.me/22656989750" class="floating-btn whatsapp" target="_blank" title="WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+        <a href="https://www.facebook.com/profile.php?id=61580025837401" class="floating-btn facebook" target="_blank" title="Facebook">
+            <i class="fab fa-facebook-f"></i>
+        </a>
+        <a href="https://tiktok.com/@om_fatim_shop" class="floating-btn tiktok" target="_blank" title="TikTok">
+            <i class="fab fa-tiktok"></i>
+        </a>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row text-center text-md-start">
+                <div class="col-md-6 mb-3">
+                    <h5>OM-Fatim SHOP</h5>
+                    <p>
+                        Wamtenga, Saaba<br>
+                        Téléphone : +226 56 98 97 50<br>
+                        Email : omfatimata@gmail.com
+                    </p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <p>&copy; 2025 Ma Boutique - Tous droits réservés<br>
+                    Gestion commerciale intelligente</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

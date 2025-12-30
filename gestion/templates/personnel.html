@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block title %}Personnel{% endblock %}
+{% block content %}
+<h1>Gestion du Personnel</h1>
+
+<div class="card mb-4">
+    <div class="card-header">Ajouter un agent</div>
+    <div class="card-body">
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn btn-primary">Ajouter</button>
+        </form>
+    </div>
+</div>
+
+<h2>Liste des agents</h2>
+<table class="table table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>Nom</th>
+            <th>Contact</th>
+            <th>Rôle</th>
+            <th>Type rémunération</th>
+            <th>Commission %</th>
+            <th>Total ventes</th>
+            <th>Commission gagnée</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for a in agents %}
+        <tr>
+            <td>{{ a.nom }}</td>
+            <td>{{ a.contact|default:"-" }}</td>
+            <td>{{ a.role }}</td>
+            <td>{{ a.type_remuneration }}</td>
+            <td>{{ a.commission_pourcentage }} %</td>
+            <td>{{ a.total_ventes|floatformat:2 }} FCFA</td>
+            <td><strong>{{ a.commission|floatformat:2 }} FCFA</strong></td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="7" class="text-center">Aucun agent</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

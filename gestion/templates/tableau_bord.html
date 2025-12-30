@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+{% block title %}Tableau de bord{% endblock %}
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card text-white bg-primary mb-3">
+            <div class="card-header">Chiffre d'affaires</div>
+            <div class="card-body"><h3>{{ ventes_total }} FCFA</h3></div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-success mb-3">
+            <div class="card-header">Bénéfice</div>
+            <div class="card-body"><h3>{{ benefice }} FCFA</h3></div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-info mb-3">
+            <div class="card-header">Valeur du stock</div>
+            <div class="card-body"><h3>{{ valeur_stock }} FCFA</h3></div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-warning mb-3">
+            <div class="card-header">Dépenses totales</div>
+            <div class="card-body"><h3>{{ depenses_total }} FCFA</h3></div>
+        </div>
+    </div>
+</div>
+
+<h2 class="mt-5">Évolution des ventes en {{ current_year }}</h2>
+<div class="card">
+    <div class="card-body">
+        <canvas id="ventesChart"></canvas>
+    </div>
+</div>
+
+<h2 class="mt-5">Stocks bas (< 10 unités) – À commander</h2>
+{% if stocks_bas %}
+<table class="table table-striped table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>Produit</th>
+            <th>Stock restant</th>
+            <th>Fournisseur</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for p in stocks_bas %}
+        <tr>
+            <td>{{ p.nom }}</td>
+            <td>{{ p.stock }}</td>
+            <td>{{ p.fournisseur.nom|default:"Non défini" }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<div class="alert alert-success">Tous les stocks sont suffisants ! Bravo !</div>
+{% endif %}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const ctx = document.getElementById('ventesChart').getContext('2d');
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: ['Jan', 'Fév', 'Mar', 'Avr', 'Mai', 'Juin', 'Juil', 'Aoû', 'Sep', 'Oct', 'Nov', 'Déc'],
+            datasets: [{
+                label: 'Ventes mensuelles (FCFA)',
+                data: {{ ventes_mensuelles|safe }},
+                backgroundColor: 'rgba(54, 162, 235, 0.6)',
+                borderColor: 'rgba(54, 162, 235, 1)',
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: { position: 'top' },
+                title: { display: true, text: 'Ventes par mois' }
+            },
+            scales: {
+                y: { beginAtZero: true }
+            }
+        }
+    });
+</script>
+{% endblock %}

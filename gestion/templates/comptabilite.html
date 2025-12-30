@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+{% block title %}Comptabilité{% endblock %}
+{% block content %}
+<h1>Comptabilité</h1><div class="card mb-4">
+    <div class="card-header">Filtres par période</div>
+    <div class="card-body">
+        <form method="get" class="row g-3">
+            <div class="col-auto">
+                <label class="visually-hidden">Année</label>
+                <input type="number" name="annee" class="form-control" placeholder="Année (ex: 2025)" value="{{ request.GET.annee }}">
+            </div>
+            <div class="col-auto">
+                <label class="visually-hidden">Mois</label>
+                <input type="number" name="mois" class="form-control" placeholder="Mois (1-12)" min="1" max="12" value="{{ request.GET.mois }}">
+            </div>
+            <div class="col-auto">
+                <button type="submit" class="btn btn-primary">Filtrer</button>
+                <a href="{% url request.resolver_match.url_name %}" class="btn btn-secondary">Réinitialiser</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="card text-white bg-success">
+            <div class="card-body">
+                <h4>Chiffre d'affaires</h4>
+                <h2>{{ chiffre_affaires }} FCFA</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-white bg-danger">
+            <div class="card-body">
+                <h4>Dépenses totales</h4>
+                <h2>{{ depenses_total }} FCFA</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-white bg-primary">
+            <div class="card-body">
+                <h4>Bénéfice net</h4>
+                <h2>{{ benefice }} FCFA</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h2>Dernières ventes</h2>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Date</th>
+            <th>Produit</th>
+            <th>Total</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for v in ventes %}
+        <tr>
+            <td>{{ v.date|date:"d/m/Y" }}</td>
+            <td>{{ v.produit.nom }}</td>
+            <td>{{ v.total }} FCFA</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<h2 class="mt-5">Dernières dépenses</h2>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Date</th>
+            <th>Catégorie</th>
+            <th>Coût</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for d in depenses %}
+        <tr>
+            <td>{{ d.date|date:"d/m/Y" }}</td>
+            <td>{{ d.categorie }}</td>
+            <td>{{ d.cout }} FCFA</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
