@@ -1,0 +1,10 @@
+Django==6.0
+gunicorn
+django-bootstrap5
+django-filter
+weasyprint
+pillow
+django-import-export
+psycopg2-binary
+dj-database-url
+whitenoise
